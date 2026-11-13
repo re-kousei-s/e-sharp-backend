@@ -1,0 +1,38 @@
+# 共通
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile*
+compose*.yaml
+.dockerignore*
+
+# environment
+.secrets/
+.env
+.env.*
+
+# 開発環境ごとのもの
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# others
+*.md
+docs/
+
+# 個別
+
+# 開発用ツール
+.air.toml
+.golangci.yml
+
+# テスト
+# *_test.go
+# testdata/
+
+# ビルド成果物
+tmp/
