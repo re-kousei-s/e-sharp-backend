@@ -1,1 +1,14 @@
-name: <myapp>-prod
+name: e-sharp-prod
+
+services:
+  backend:
+    build:
+      target: production
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-1323}:1323"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: "512M"
