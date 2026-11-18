@@ -1,7 +1,9 @@
 # 共通
 
+# 個人のもの
 memo.md
 todo.md
+.devcontainer/personal/
 
 # 秘密情報
 .secrets/
