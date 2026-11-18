@@ -70,6 +70,7 @@ check_required "git" "https://github.com/git-guides/install-git"
 check_required "docker" "https://docs.docker.com/engine/install/"
 check_required_subcmd "docker compose version" "docker compose" "https://docs.docker.com/compose/install/"
 check_required_daemon "docker info" "docker daemon" "https://docs.docker.jp/v1.9/engine/articles/configuring.html"
+check_recommended "jsonnet" "https://github.com/google/go-jsonnet"
 
 # host or devcontainer srv
 
