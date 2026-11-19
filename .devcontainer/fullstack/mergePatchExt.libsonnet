@@ -33,16 +33,8 @@ local mergePatchExt(target, patch, concatPaths=[], onNull='delete', failOnTypeMi
   // 対象の配列が連結すべきかの判定を、キーを元に行う
   local shouldConcat(path) = concatPaths == null || std.any([pathMatches(path, concatPath) for concatPath in concatPaths]); // 空配列時は、対象の配列が空のため二つ目の条件がfalseを返す。
 
-  // // nullの扱い指定に従って、上書き時にどちらの値を採用するか決める
-  // local keepOrReplace(targetV, patchV) = if !ignoreNull && patchV == null then patchV else targetV;
-
   // 再帰の葉が終わった後の処理
   local mergeLeaf(path, mergeTarget, mergePatch) = 
-    // 方針
-    // failOnTypeMismatchフラグがtrueなら、型の比較を行い、不一致の場合errorを返すガード節。ただし、target側がnullなら、比較は不要。（問答無用でpatchを当てればいい。）
-    // 両方配列で結合すべき（shouldConcat）なら結合処理を行う。
-    // それ以外（両方スカラ値、片方スカラ値、片方オブジェクト型、両方配列（結合指定されていない）、片方配列など）に関しては、ただ上書き（patch側を採用）で良い。（両方オブジェクトや結合すべき配列はここには来ない。）
-
     if failOnTypeMismatch && mergeTarget != null && std.type(mergeTarget) != std.type(mergePatch) then error 'type mismatch at "' + std.join('.', path) + '", mergeTarget: ' + std.toString(mergeTarget) + ' type is ' + std.type(mergeTarget) + ', mergePatch: ' + std.toString(mergePatch)  + ' type is ' + std.type(mergePatch) + ', fix the patch json file structure to match the target, or remove failOnTypeMismatch( or set it to false) to overwrite with the patch value.'
     else if std.isArray(mergeTarget) && std.isArray(mergePatch) && shouldConcat(path) then mergeTarget + mergePatch
     else mergePatch;
@@ -50,16 +42,6 @@ local mergePatchExt(target, patch, concatPaths=[], onNull='delete', failOnTypeMi
   // 再帰関数定義
   local merge(path, mergeTarget, mergePatch) = 
     if std.isObject(mergeTarget) && std.isObject(mergePatch) then // 両方オブジェクトな時は、まだ葉ではない可能性があるため、再帰呼び出しの可能性がある
-      // 両方のオブジェクトのすべての要素（キー）を取得（std.setUnion, std.objectFields）してリストにする。（被りは不要なので消す）（変数にする。`bothObjectsUnionKeys`）
-      // オブジェクト内包表記を使い、それぞれに対して、キーごと消すかの判定（この判定はヘルパー関数に切り出す。`shouldExclude(key)`）を行い、消さない場合は値を作成（厳密には付き合わせる相手がなければ終了あれば掘るという処理。この処理もヘルパー関数に切り出す。mergeOrPick(key）する。
-      // 判定関数: patch側がnull && (onNullがdelete || (onNullがkeep && targetにそのキーがない))
-      // 処理関数: 以下の条件を上から見て処理を行う。
-      // patch側にキーがない -> targetの値をそのまま使う
-      // targetにキーがない -> patchの値をそのまま使う
-      // patch側の値がnull（この時点でonNullはsetしか残らないが、明示的にsetかどうかも確認し、想定外ならerrorで落とす） -> nullで上書き
-      // 両方にキーがありpatch側が非null -> まだほれるので再帰呼出（`merge(path + [key], mergeTarget[k], mergePatch[k])`）
-      // else -> 想定外パスのためerrorで落とす
-
       // 両方のオブジェクトのキーのみを和集合する。
       local bothObjectsUnionKeys = std.setUnion(std.objectFields(mergeTarget), std.objectFields(mergePatch));
 
