@@ -3,7 +3,7 @@
 version: "3"
 
 vars:
-  COMPOSE_PJ_NAME_DEV: "fullstacksbx-dev"
+  COMPOSE_PJ_NAME_DEV: "e-sharp-dev"
   COMPOSE_DEV: "docker compose -f compose.yaml -f compose.dev.yaml"
   COMPOSE_DEVC: "docker compose -f compose.yaml -f compose.dev.yaml -f .devcontainer/fullstack/compose.devcontainer.yaml"
   VSCODE_SERVER_VOL: "{{.COMPOSE_PJ_NAME_DEV}}_vscode-server"
