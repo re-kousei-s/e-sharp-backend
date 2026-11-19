@@ -70,10 +70,14 @@ flowchart LR
 必要なツールは、
 
 - git
-- Dev Containers: CLIでも良いが、拡張機能としているサポートしているエディタ・IDEが楽。（以降VSCodeでの[Dev Containers拡張](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)を前提とする。）
+- Dev Containers:
+  - CLIでも良いが、拡張機能としてサポートしているエディタ・IDEが楽。
+  - 以降VSCodeでの[Dev Containers拡張](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)を前提とする。
+  - また、VSCode拡張経由でCLI版Dev Containersを導入する場合は、コマンドパレットで`Dev Containers: Install devcontainer CLI`する。
 - Dockerコンテナが扱える仮想化プラットフォーム: DockerやOrbStackなど。
-- （任意）[Taskfile](https://taskfile.dev/docs/installation)
-- （任意）[SSH Agent](../docs/ssh-agent.md)
+- （推奨）[Taskfile](https://taskfile.dev/docs/installation): タスクランナー、なくても`Taskfile.yml`上の定義を見れば作業できる。
+- （推奨）[SSH Agent](../docs/ssh-agent.md): コンテナ内でホストの秘密鍵を使ってgit操作するためのもの、あると操作感がホストの時と同じになる。
+- （推奨）[go-jsonnet](../docs/リポジトリに対する個人設定の扱い.md#マージ): リポジトリ用の設定（コミット管理）と個人用の設定を適用して起動設定を作るためのマージ作業に使うコマンド、リポ設定のみで開発またはDev Containersを使わないなら不要。
 
 ### セットアップ手順
 
@@ -96,8 +100,9 @@ cp .env.example .env
 
 #### DevContainerの起動
 
-- コマンドパレット: `>Dev COntainers: Reopen in Container`）。
-- CLIで起動。
+コマンドパレット（`>Dev COntainers: Reopen in Container`）またはCLIで起動。
+
+プロジェクトの設定（`.vscode/settings.json`, `.devcontainer/fullstack/devcontainer.json`）に、開発者個人としての設定を追加したい場合は、[ここ](../docs/リポジトリに対する個人設定の扱い.md)を参照。
 
 #### 動作確認
 
