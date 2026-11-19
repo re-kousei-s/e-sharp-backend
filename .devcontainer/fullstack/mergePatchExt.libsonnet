@@ -78,7 +78,7 @@ local mergePatchExt(target, patch, concatPaths=[], onNull='delete', failOnTypeMi
         else if mergePatch[key] == null then (
           if onNull == 'keep' then mergeTarget[key]
           else if onNull == 'set' then null
-          else error 'unsupportd onNull: ' + std.toString(onNull)
+          else error 'unreachable onNull: ' + std.toString(onNull)
         )
         else if mergePatch[key] != null then merge(path + [key], mergeTarget[key], mergePatch[key]) // ここまでで、両方キーがあることは確定
         else error 'unreachable, path: ' + std.join('.', path) + ', key: ' + key; 
