@@ -55,6 +55,7 @@ tasks:
   #   silent: true
 
   # 定義した個人設定をdevcontainerに反映するための設定ファイルのマージ
+  # テスト実行は、`jsonnet .devcontainer/fullstack/mergePatchExt.test.jsonnet`
   devcontainer:merge:
     desc: "Merge your personal config with the tracked devcontainer.json to generate the file used to launch the devcontainer."
     preconditions:
