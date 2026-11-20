@@ -41,3 +41,23 @@ tmp/
 .env
 .env.*
 !.env*example
+
+# 環境ごとのもの
+__MACOSX/
+.DS_Store
+._*
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+*:Zone.Identifier
+[Dd]esktop.ini
+Thumbs.db
+ehthumbs.db
+*.lnk
+
+# ツール由来のもの
+*.swp
+*.swo
+*~
+nohup.out
