@@ -13,12 +13,17 @@ type Container struct {
 }
 
 func New(cfg *config.Config) (*Container, error) {
-	return &Container{
-		Handlers: router.Handlers{
-			Health: health.NewHandler(),
-		},
-	}, nil
+	c := &Container{}
 
+	// 共通インフラ
+	// TODO: 作成して、close登録（DBとか）
+
+	// DI
+	c.Handlers = router.Handlers{
+		Health: health.NewHandler(), // TODO: DBが増えたら、ここで疎通処理を渡す
+	}
+
+	return c, nil
 }
 
 func (c *Container) Close() {
