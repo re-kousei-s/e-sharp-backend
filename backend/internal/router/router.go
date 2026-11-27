@@ -22,5 +22,8 @@ func Register(h Handlers) *echo.Echo {
 }
 
 func routing(e *echo.Echo, h Handlers) {
-	e.GET("/", h.Health.HelloWorld)
+	hg := e.Group("/health")
+	hg.GET("/live", h.Health.Live)
+	hg.GET("/ready", h.Health.Ready)
+
 }
