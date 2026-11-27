@@ -2,8 +2,8 @@ package container
 
 import (
 	"github.com/re-kousei-s/e-sharp-backend/internal/config"
-	"github.com/re-kousei-s/e-sharp-backend/internal/platform/health"
-	"github.com/re-kousei-s/e-sharp-backend/internal/platform/router"
+	"github.com/re-kousei-s/e-sharp-backend/internal/health"
+	"github.com/re-kousei-s/e-sharp-backend/internal/router"
 )
 
 type Container struct {

@@ -7,7 +7,7 @@ import (
 
 	"github.com/re-kousei-s/e-sharp-backend/internal/config"
 	"github.com/re-kousei-s/e-sharp-backend/internal/container"
-	"github.com/re-kousei-s/e-sharp-backend/internal/platform/router"
+	"github.com/re-kousei-s/e-sharp-backend/internal/router"
 )
 
 func main() {
