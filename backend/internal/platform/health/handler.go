@@ -13,5 +13,5 @@ func NewHandler() *Handler {
 }
 
 func (h *Handler) HelloWorld(c *echo.Context) error {
-	return c.JSON(http.StatusOK, map[string]string{"message": "Hello, World!!"})
+	return c.JSON(http.StatusOK, map[string]string{"message": "Hello, World!"})
 }

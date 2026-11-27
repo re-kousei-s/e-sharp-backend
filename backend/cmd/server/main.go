@@ -6,7 +6,7 @@ import (
 	"log"
 
 	"github.com/re-kousei-s/e-sharp-backend/internal/config"
-	"github.com/re-kousei-s/e-sharp-backend/internal/platform/health"
+	"github.com/re-kousei-s/e-sharp-backend/internal/container"
 	"github.com/re-kousei-s/e-sharp-backend/internal/platform/router"
 )
 
@@ -20,12 +20,20 @@ func run() error {
 	// 設定読み込み
 	cfg, err := config.Load()
 	if err != nil {
-		return fmt.Errorf("load config: %w", err)
+		return fmt.Errorf("faild to load config: %w", err)
 	}
 
-	// TODO: 以下次やる
-	e := router.Register(router.Handlers{Health: health.NewHandler()}) // TODO: 一時的に手動DI
+	// DIコンテナ
+	c, err := container.New(cfg)
+	if err != nil {
+		return fmt.Errorf("faild to build container: %v", err)
+	}
+	defer c.Close()
 
+	// ルーティング
+	e := router.Register(c.Handlers)
+
+	// 起動
 	if err := e.Start(cfg.Addr); err != nil {
 		e.Logger.Error("failed to start server", "error", err)
 	}
