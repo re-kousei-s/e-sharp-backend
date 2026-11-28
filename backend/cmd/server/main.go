@@ -20,13 +20,13 @@ func run() error {
 	// 設定読み込み
 	cfg, err := config.Load()
 	if err != nil {
-		return fmt.Errorf("faild to load config: %w", err)
+		return fmt.Errorf("failed to load config: %w", err)
 	}
 
 	// DIコンテナ
 	c, err := container.New(cfg)
 	if err != nil {
-		return fmt.Errorf("faild to build container: %v", err)
+		return fmt.Errorf("failed to build container: %w", err)
 	}
 	defer c.Close()
 
@@ -35,7 +35,7 @@ func run() error {
 
 	// 起動
 	if err := e.Start(cfg.Addr); err != nil {
-		return fmt.Errorf("failed to start server: %v", err)
+		return fmt.Errorf("failed to start server: %w", err)
 	}
 
 	return nil
