@@ -35,7 +35,7 @@ func run() error {
 
 	// 起動
 	if err := e.Start(cfg.Addr); err != nil {
-		e.Logger.Error("failed to start server", "error", err)
+		return fmt.Errorf("failed to start server: %v", err)
 	}
 
 	return nil
