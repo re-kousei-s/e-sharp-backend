@@ -18,5 +18,5 @@ func port() string {
 func Load() (*Config, error) {
 	return &Config{
 		Addr: ":" + port(),
-	}, nil
+	}, nil // 現状nilを返しているが、将来値とその検証が増えた場合は、構造体インスタンス生成前にiferrして早期リターンする。
 }
