@@ -107,10 +107,10 @@ cp .env.example .env
 #### 動作確認
 
 ```bash
-curl http://localhost:<BACKEND_PORT>/healthcheck TODO:
+curl http://localhost:<BACKEND_PORT>/health/live
 ```
 
-またはブラウザで`localhost:<BACKEND_PORT>`にアクセス。
+またはブラウザで`localhost:<BACKEND_PORT>/health/live`にアクセス。
 
 ### よく使うコマンド
 
@@ -152,5 +152,3 @@ Issue駆動を想定。
 5. 作業が一旦完了したら、PRを清書する。
 6. レビューを行う。
 7. 問題なければmerge（コンフリクト対処はここ）する、問題あれば4に戻る。
-
-TODO: IssueやPRのテンプレ欲しい
