@@ -43,7 +43,9 @@ func run() error {
 	e := echo.New()
 
 	// ルーティング
-	router.Register(e, c.Handlers)
+	router.Register(e, router.Handlers{
+		Health: c.Health,
+	})
 
 	// 起動準備（シグナルを受け取れるコンテキスト作成）
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM) // `Ctrl + C`と`終了要求（Dockerやk8sが投げる）`

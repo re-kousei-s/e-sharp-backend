@@ -1,3 +1,5 @@
+// エンドポイントとして公開するものをここで登録
+// 公開したいハンドラを作成した場合、それをHandlersに追加し、routing()で登録する。
 package router
 
 import (

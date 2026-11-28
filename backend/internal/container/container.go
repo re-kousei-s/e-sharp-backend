@@ -1,3 +1,6 @@
+// DIコンテナ
+// 各層の依存を一箇所で注入する。
+// ハンドラが増えた場合、それをContainerに追加し、ハンドラが依存するものをNewで渡す。
 package container
 
 import (
@@ -5,11 +8,11 @@ import (
 
 	"github.com/re-kousei-s/e-sharp-backend/internal/config"
 	"github.com/re-kousei-s/e-sharp-backend/internal/health"
-	"github.com/re-kousei-s/e-sharp-backend/internal/router"
 )
 
+// 各ハンドラを持たせる。
 type Container struct {
-	Handlers router.Handlers
+	Health *health.Handler
 
 	closers []func() error
 }
@@ -20,10 +23,12 @@ func New(cfg *config.Config) (*Container, error) {
 	// 共通インフラ
 	// TODO: 作成して、close登録（DBとか）
 
-	// DI
-	c.Handlers = router.Handlers{
-		Health: health.NewHandler(), // TODO: DBが増えたら、ここで疎通処理を渡す
-	}
+	// 各種BCやそのハンドラごとのDI
+
+	// 全体（health）
+	c.Health = health.NewHandler() // 確認すべき依存が増えたら、ここで疎通処理（target）を渡す // TODO: 直近だと、DBが増えたらここ更新
+
+	// TODO: ここに各種BCごとのハンドラとそのDIを追加
 
 	return c, nil
 }
