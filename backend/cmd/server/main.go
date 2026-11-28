@@ -28,7 +28,11 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("failed to build container: %w", err)
 	}
-	defer c.Close()
+	defer func() {
+		if err := c.Close(); err != nil {
+			log.Printf("failed to close di container: %v", err)
+		}
+	}()
 
 	// ルーティング
 	e := router.Register(c.Handlers)
