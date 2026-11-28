@@ -10,20 +10,15 @@ type Handlers struct {
 	Health *health.Handler
 }
 
-func Register(h Handlers) *echo.Echo {
-	e := echo.New()
-
+func Register(e *echo.Echo, h Handlers) {
 	e.Use(middleware.RequestLogger())
 	e.Use(middleware.Recover())
 
 	routing(e, h)
-
-	return e
 }
 
 func routing(e *echo.Echo, h Handlers) {
 	hg := e.Group("/health")
 	hg.GET("/live", h.Health.Live)
 	hg.GET("/ready", h.Health.Ready)
-
 }
