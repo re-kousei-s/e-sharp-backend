@@ -1,4 +1,9 @@
 {
     "$schema": "vscode://schemas/settings/folder",
+    // 全体
     "editor.formatOnSave": true,
+    // ドキュメント系
+    "[markdown][json][jsonc][yaml]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
 }

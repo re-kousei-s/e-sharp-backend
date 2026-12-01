@@ -31,8 +31,17 @@
                 "ms-azuretools.vscode-docker", // Docker
                 "humao.rest-client", // httpの簡易テスト。
                 // go
-                "golang.go" // Go
-            ]
+                "golang.go", // Go
+                // prettier
+                "esbenp.prettier-vscode",
+                // editorconfig
+                "EditorConfig.EditorConfig"
+            ],
+            "settings": {
+                "[markdown][json][jsonc][yaml]": {
+                    "editor.defaultFormatter": "esbenp.prettier-vscode"
+                }
+            }
         }
     },
     "containerEnv": {
@@ -55,6 +64,11 @@
         // LSPが依存する実行環境達
         "ghcr.io/devcontainers/features/go:1": {
             "version": "latest"
-        }
+        },
+        // その他
+        "ghcr.io/olivierlemasle/devcontainers-features/jsonnet:1": {},
+        "ghcr.io/devcontainers/features/node:2": {
+            "version": "lts"
+        } // prettier用
     }
 }
