@@ -1,0 +1,26 @@
+# EditorConfig is awesome: https://editorconfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+# 管理対象となるファイル自体
+[*]
+charset = utf-8
+end_of_line = lf
+
+# 設定ファイルの基本設定
+[*.{md,json,jsonc,yml,yaml}]
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# MDは末尾のスペースに意味があるため除外
+[*.md]
+trim_trailing_whitespace = false
+
+# プロダクトコード
+[{*.go,go.mod}]
+indent_style = tab
+tab_width = 4

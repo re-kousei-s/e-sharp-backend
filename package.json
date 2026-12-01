@@ -1,0 +1,27 @@
+{
+  "name": "workspaces",
+  "version": "1.0.0",
+  "description": "E#のバックエンドコード。",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/re-kousei-s/e-sharp-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/re-kousei-s/e-sharp-backend/issues"
+  },
+  "homepage": "https://github.com/re-kousei-s/e-sharp-backend#readme",
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

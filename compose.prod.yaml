@@ -1,0 +1,23 @@
+name: e-sharp-prod
+
+services:
+  backend:
+    build:
+      target: production
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-1323}:1323"
+    # networks: [db-net, back-net]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: "512M"
+
+# networks:
+#   db-net:
+#     driver: bridge
+#   back-net:
+#     driver: bridge
+#   front-net:
+#     driver: bridge

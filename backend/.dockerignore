@@ -1,0 +1,49 @@
+# 共通
+
+## gitignore由来のもの（サンプルは除外）
+
+# 秘密情報
+**/.secrets/
+
+# 環境変数
+**/.env
+**/.env.*
+
+# 環境ごとのもの
+**/__MACOSX/
+**/.DS_Store
+**/._*
+**/.fuse_hidden*
+**/.directory
+**/.Trash-*
+**/.nfs*
+**/*:Zone.Identifier
+**/[Dd]esktop.ini
+**/Thumbs.db
+**/ehthumbs.db
+**/*.lnk
+
+# ツール由来のもの
+**/*.swp
+**/*.swo
+**/*~
+**/nohup.out
+
+## リポジトリには必要だがイメージには不要なもの
+
+# Git
+**/.git
+**/.gitignore
+
+# Docker
+Dockerfile*
+compose*.yaml
+.dockerignore*
+
+# エディタ由来のもの
+**/.vscode/
+**/.idea/
+
+# ドキュメント
+*.md
+docs/
