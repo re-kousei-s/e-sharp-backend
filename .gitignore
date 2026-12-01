@@ -4,6 +4,9 @@ todo.md
 .devcontainer/personal/
 .vscode/settings.json
 
+# prettier
+node_modules/
+
 # 共通
 
 # 秘密情報
