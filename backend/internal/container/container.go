@@ -17,7 +17,8 @@ type Container struct {
 	closers []func() error
 }
 
-func New(cfg *config.Config) (*Container, error) {
+// TODO: 将来的に共通インフラ生成時に使うcfgは、現状使っていないのでブランク識別子で一時的に捨てる
+func New(_ *config.Config) (*Container, error) {
 	c := &Container{}
 
 	// 共通インフラ
