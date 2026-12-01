@@ -50,7 +50,9 @@
   },
   "remoteUser": "app",
   // ライフサイクルスクリプト
-  // "postCreateCommand": "",
+  "postCreateCommand": {
+    "prettier": "npm ci"
+  },
   // ツール
   "features": {
     // ツールセット
