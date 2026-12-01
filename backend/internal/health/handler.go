@@ -1,7 +1,6 @@
 package health
 
 import (
-	"context"
 	"log/slog"
 	"net/http"
 
@@ -27,7 +26,7 @@ func (h *Handler) Live(c *echo.Context) error {
 func (h *Handler) Ready(c *echo.Context) error {
 	ok := true
 	for _, t := range h.targets {
-		if err := h.check(c.Request().Context(), t); err != nil {
+		if err := t.check(c.Request().Context()); err != nil {
 			ok = false
 			slog.Error("failed readiness check", "name", t.Checker.Name(), "error", err)
 		}
@@ -38,10 +37,4 @@ func (h *Handler) Ready(c *echo.Context) error {
 	}
 
 	return c.JSON(http.StatusOK, map[string]string{"status": "ok"})
-}
-
-func (h *Handler) check(parent context.Context, t Target) error {
-	ctx, cancel := context.WithTimeout(parent, t.timeout())
-	defer cancel()
-	return t.Checker.Check(ctx)
 }
