@@ -31,7 +31,7 @@ linters:
     exhaustruct_v5:
       explicit-mode: true # 明示的にすることで、enforce-patternsのみを操作対象にする。（なければ外部まで見に行く。）
       enforce-patterns:
-        - '^github\.com/unSerori/ddd-sample-ca-go-echo/internal/.*'
+        - '^github\.com/re-kousei-s/e-sharp-backend/internal/.*'
 
       # 例外について、指定方法の使い分け。
       # 1. コメント（基本）: 理由を当該箇所に記述できる。
