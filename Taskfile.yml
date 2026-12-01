@@ -165,7 +165,7 @@ tasks:
       - sh: test -d node_modules/prettier/
         msg: "Prettier is not installed. Run `npm ci`."
     cmds:
-      - npx prettier --write "{{.PRETTIER_GLOB}}"
+      - npx prettier --write --list-different "{{.PRETTIER_GLOB}}"
 
   # # テスト
   # test:
