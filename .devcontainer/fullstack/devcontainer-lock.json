@@ -24,6 +24,16 @@
       "version": "1.4.1",
       "resolved": "ghcr.io/devcontainers/features/go@sha256:2f2ed290df9a5f1841340b14cb8a287cf0574a816967dd84dcfe42fdd97b897e",
       "integrity": "sha256:2f2ed290df9a5f1841340b14cb8a287cf0574a816967dd84dcfe42fdd97b897e"
+    },
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "2.1.2",
+      "resolved": "ghcr.io/devcontainers/features/node@sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17",
+      "integrity": "sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17"
+    },
+    "ghcr.io/olivierlemasle/devcontainers-features/jsonnet:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/olivierlemasle/devcontainers-features/jsonnet@sha256:1cd04267c4784bd0138fa149ad5d7998baf7f3f50d7e4cc065624bb84bef5491",
+      "integrity": "sha256:1cd04267c4784bd0138fa149ad5d7998baf7f3f50d7e4cc065624bb84bef5491"
     }
   }
 }
