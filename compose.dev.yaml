@@ -10,6 +10,8 @@ services:
 
     ports:
       - "${BACKEND_PORT:-1323}:1323"
+    environment:
+      AIR_POLL: "${AIR_POLL:-false}"
     volumes:
       - "./backend/:/app"
       - "backend-go-pkg-mod:/home/app/go/pkg/mod"
