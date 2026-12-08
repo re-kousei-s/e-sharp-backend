@@ -108,10 +108,14 @@ cp .env.example .env
 #### 動作確認
 
 ```bash
+# devcontainer内
+curl http://backend:<BACKEND_PORT>/health/live
+
+# ホスト
 curl http://localhost:<BACKEND_PORT>/health/live
 ```
 
-またはブラウザで`localhost:<BACKEND_PORT>/health/live`にアクセス。
+さらに、ブラウザで`localhost:<BACKEND_PORT>health/live`にアクセス。
 
 ### よく使うコマンド
 
