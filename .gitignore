@@ -3,6 +3,7 @@ memo.md
 todo.md
 .devcontainer/personal/
 .vscode/settings.json
+.claude/*
 
 # prettier
 node_modules/
