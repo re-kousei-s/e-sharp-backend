@@ -2,7 +2,7 @@
   // スキーマ
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   // 設定
-  "name": "Fullstack Dev",
+  "name": "e-sharp-backend - Dev",
   "dockerComposeFile": [
     "../../compose.yaml",
     "../../compose.dev.yaml",
