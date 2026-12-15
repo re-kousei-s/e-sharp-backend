@@ -2,25 +2,20 @@ package event
 
 import (
 	"errors"
-	"strings"
+	"uuid"
 )
 
 type FloorID struct {
-	value string
+	value uuid.UUID
 }
 
 var ErrInvalidFloorID = errors.New("ErrInvalidFloorID")
 
-func NewFloorID(value string) (FloorID, error) {
-	v := strings.TrimSpace(value)
-	if v == "" {
-		return FloorID{}, ErrInvalidFloorID
-	}
-
-	return FloorID{value: v}, nil
+func NewFloorID() (FloorID, error) {
+	return FloorID{value: uuid.NewV4()}, nil
 }
 
-func (e FloorID) Value() string {
+func (e FloorID) Value() uuid.UUID {
 	return e.value
 }
 

@@ -2,26 +2,21 @@ package event
 
 import (
 	"errors"
-	"strings"
+	"uuid"
 )
 
 var ErrInvalidDeviceID = errors.New("ErrInvalidDeviceID")
 
 // デバイスId
 type DeviceID struct {
-	value string
+	value uuid.UUID
 }
 
-func NewDeviceID(value string) (DeviceID, error) {
-	v := strings.TrimSpace(value)
-	if v == "" {
-		return DeviceID{}, ErrInvalidDeviceID
-	}
-
-	return DeviceID{value: v}, nil
+func NewDeviceID() (DeviceID, error) {
+	return DeviceID{value: uuid.NewV4()}, nil
 }
 
-func (e DeviceID) Value() string {
+func (e DeviceID) Value() uuid.UUID {
 	return e.value
 }
 
