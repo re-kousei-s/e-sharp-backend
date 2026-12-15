@@ -8,23 +8,23 @@ import (
 var ErrInvalidEventID = errors.New("ErrInvalidEventID")
 
 // イベントID
-type EventID struct {
+type ID struct {
 	value string
 }
 
-func NewEventID(value string) (EventID, error) {
+func NewEventID(value string) (ID, error) {
 	v := strings.TrimSpace(value)
 	if v == "" {
-		return EventID{}, ErrInvalidEventID
+		return ID{}, ErrInvalidEventID
 	}
 
-	return EventID{value: v}, nil
+	return ID{value: v}, nil
 }
 
-func (e EventID) Value() string {
+func (e ID) Value() string {
 	return e.value
 }
 
-func (e EventID) Equals(other EventID) bool {
+func (e ID) Equals(other ID) bool {
 	return e.value == other.value
 }
