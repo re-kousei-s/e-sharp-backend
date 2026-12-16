@@ -29,7 +29,7 @@ labels: enhancement
 - [ ] CONTRIBUTIONGの動作確認手順を更新する
 -->
 
-- [ ] 
+- [ ]
 
 ## 完了条件
 
@@ -40,7 +40,7 @@ labels: enhancement
 - [ ] テストが通る
 -->
 
-- [ ] 
+- [ ]
 
 ## 参考
 
