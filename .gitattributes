@@ -1,0 +1,16 @@
+# 更新後`git add --renormalize .`
+
+# 全体は自動判定
+* text=auto eol=lf
+
+# 以下個別の明示設定
+
+# スクリプトファイル関連
+*.sh text eol=lf
+.env* text eol=lf
+Dockerfile* text eol=lf
+*.Dockerfile text eol=lf
+
+# ネイティブなOS関連
+*.bat text eol=crlf
+*.cmd text eol=crlf
