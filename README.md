@@ -6,5 +6,5 @@ E#のバックエンドコード。
 
 ## ドキュメント
 
-- [開発環境構築やルール](./.github/CONTRIBUTIONG.md)
+- [開発環境構築やルール](./.github/CONTRIBUTING.md)
 - [API仕様](https://github.com/re-kousei-s/e-sharp-docs)
