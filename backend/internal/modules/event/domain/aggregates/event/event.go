@@ -144,6 +144,9 @@ func (e *Event) AttachDevice(floorID FloorID, deviceID DeviceID) error {
 		return err
 	}
 	for _, f := range e.floors {
+		if f == floor {
+			continue
+		}
 		if d, ok := f.DeviceID(); ok && d.Equals(deviceID) {
 			return ErrDeviceUsedOnOtherFloor
 		}
