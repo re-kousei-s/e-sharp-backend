@@ -1,7 +1,5 @@
 package health
 
-import "os"
-
-func CICheck() {
-	os.Remove("ci-check")
+func CICheck()  int {
+  return   1
 }
