@@ -1,3 +1,3 @@
 # Ruleset check
 
-ok
+[missing](./no-such-file.md)
