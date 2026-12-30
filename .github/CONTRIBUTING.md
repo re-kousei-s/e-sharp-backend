@@ -136,6 +136,21 @@ compose.yamlを用いたDevContainerでツールを揃えることを想定し�
 
 [リポジトリに対する個人設定の扱い](../docs/リポジトリに対する個人設定の扱い.md)
 
+## Lint とフォーマット
+
+PRを作成・更新すると、CI（GitHub Actions）で`task lint`と、`task fmt`で差分が出ないことの確認が走る。
+
+手元では以下を使う。事前に`golangci-lint`のv2.14.0を入れ、`npm ci`を実行しておく。
+
+```bash
+task fmt  # フォーマット
+task lint # 静的解析とドキュメントの検査
+```
+
+`task setup:hooks`を実行すると、コミット前に`task lint`を実行するpre-commit（`.githooks/pre-commit`）が有効になる。
+
+チェックを足すときは、`Taskfile.yml`の`lint` / `fmt`タスクに追加する。CIとpre-commitはこれらのタスクを呼ぶ。
+
 ## コミット規約
 
 [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/)を想定。
